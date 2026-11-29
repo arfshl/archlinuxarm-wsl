@@ -17,10 +17,14 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-latest
     outputs:
       RELEASE: ${{ steps.start_build.outputs.RELEASE }}
     steps:
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
       - name: Checkout Repository
         uses: actions/checkout@v7
         with:
